@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HEARTS ON CHAIN - 主界面</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/core.css">
+  <link rel="stylesheet" href="css/game-main.css">
+  <link rel="stylesheet" href="css/notifications.css">
+  <link rel="stylesheet" href="css/achievement-system.css">
+</head>
+<body class="game-body">
+
+  <!-- 动态背景系统 -->
+  <div id="game-background" class="game-background">
+    <canvas id="star-field" class="background-layer"></canvas>
+    <canvas id="cyber-grid" class="background-layer"></canvas>
+    <div class="ambient-lighting"></div>
+  </div>
+
+  <!-- 顶部导航栏 -->
+  <header class="game-header">
+    <div class="header-left">
+      <div class="game-logo">
+        <h1>HEARTS ON CHAIN</h1>
+        <span class="version">v2999.beta</span>
+      </div>
+
+      <nav class="main-navigation">
+        <button class="nav-tab active" data-page="dashboard">
+          <span class="nav-icon">🏠</span>
+          <span class="nav-text">主城</span>
+        </button>
+        <button class="nav-tab" data-page="companion">
+          <span class="nav-icon">💕</span>
+          <span class="nav-text">伴侣</span>
+        </button>
+        <button class="nav-tab" data-page="factory">
+          <span class="nav-icon">🏭</span>
+          <span class="nav-text">工厂</span>
+        </button>
+        <button class="nav-tab" data-page="pageant">
+          <span class="nav-icon">👑</span>
+          <span class="nav-text">选美</span>
+        </button>
+        <button class="nav-tab" data-page="guild">
+          <span class="nav-icon">⚔️</span>
+          <span class="nav-text">公会</span>
+        </button>
+        <button class="nav-tab" data-page="market">
+          <span class="nav-icon">🛒</span>
+          <span class="nav-text">市场</span>
+        </button>
+      </nav>
+    </div>
+
+    <div class="header-center">
+      <div class="player-status">
+        <div class="status-group">
+          <div class="status-item">
+            <img src="pictures/849feece56ced956b375df3b1c3ba0eb.jpeg" alt="伴侣头像" class="companion-avatar-small">
+            <div class="status-info">
+              <span class="status-label">伴侣</span>
+              <span id="companion-name" class="status-value">赛博女神·紫罗兰</span>
+            </div>
+          </div>
+
+          <div class="status-item">
+            <span class="status-icon">⚡</span>
+            <div class="status-info">
+              <span class="status-label">战力</span>
+              <span id="total-power" class="status-value neon-text">1,247</span>
+            </div>
+          </div>
+
+          <div class="status-item">
+            <span class="status-icon">🏆</span>
+            <div class="status-info">
+              <span class="status-label">排名</span>
+              <span id="global-rank" class="status-value">#4,729</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="resource-display">
+        <div class="resource-item">
+          <span class="resource-icon">⚡</span>
+          <span id="energy-display" class="resource-value">1,420</span>
+        </div>
+        <div class="resource-item">
+          <span class="resource-icon">💻</span>
+          <span id="compute-display" class="resource-value">890</span>
+        </div>
+        <div class="resource-item">
+          <span class="resource-icon">⚔️</span>
+          <span id="war-display" class="resource-value">156</span>
+        </div>
+        <div class="resource-item token">
+          <span class="resource-icon">🪙</span>
+          <span id="g-token-display" class="resource-value">0.00</span>
+          <span class="resource-label">G</span>
+        </div>
+        <div class="resource-item token">
+          <span class="resource-icon">💎</span>
+          <span id="r-credit-display" class="resource-value">0</span>
+          <span class="resource-label">R</span>
+        </div>
+      </div>
+
+      <div class="wallet-section">
+        <button id="wallet-toggle" class="wallet-button">
+          <span class="wallet-icon">🔌</span>
+          <span class="wallet-text">连接钱包</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主游戏内容区域 -->
+  <main class="game-content">
+
+    <!-- 仪表盘页面 -->
+    <section id="page-dashboard" class="game-page active">
+      <div class="page-layout">
+
+        <!-- 左侧 - 伴侣展示 -->
+        <div class="left-panel">
+          <div class="companion-showcase">
+            <div class="showcase-header">
+              <h2>AI合约伴侣</h2>
+              <div class="companion-level">Lv.5</div>
+            </div>
+
+            <div class="companion-display">
+              <div class="companion-stage">
+                <img id="companion-main-image" src="pictures/849feece56ced956b375df3b1c3ba0eb.jpeg" alt="AI伴侣" class="companion-image">
+                <div class="holo-frame">
+                  <div class="holo-ring outer"></div>
+                  <div class="holo-ring inner"></div>
+                  <canvas id="companion-effects" width="300" height="400"></canvas>
+                </div>
+              </div>
+
+              <div class="companion-info">
+                <h3 id="companion-display-name">赛博女神·紫罗兰</h3>
+                <div class="companion-tags">
+                  <span class="tag rare">史诗</span>
+                  <span class="tag element">量子系</span>
+                </div>
+
+                <div class="stats-grid">
+                  <div class="stat-card">
+                    <div class="stat-icon">🧠</div>
+                    <div class="stat-info">
+                      <span class="stat-label">学识</span>
+                      <div class="stat-bar">
+                        <div class="stat-fill" data-stat="knowledge" style="width: 65%"></div>
+                      </div>
+                      <span class="stat-value">65</span>
+                    </div>
+                  </div>
+
+                  <div class="stat-card">
+                    <div class="stat-icon">🎭</div>
+                    <div class="stat-info">
+                      <span class="stat-label">才艺</span>
+                      <div class="stat-bar">
+                        <div class="stat-fill" data-stat="talent" style="width: 78%"></div>
+                      </div>
+                      <span class="stat-value">78</span>
+                    </div>
+                  </div>
+
+                  <div class="stat-card">
+                    <div class="stat-icon">⚡</div>
+                    <div class="stat-info">
+                      <span class="stat-label">体质</span>
+                      <div class="stat-bar">
+                        <div class="stat-fill" data-stat="physique" style="width: 42%"></div>
+                      </div>
+                      <span class="stat-value">42</span>
+                    </div>
+                  </div>
+
+                  <div class="stat-card">
+                    <div class="stat-icon">💖</div>
+                    <div class="stat-info">
+                      <span class="stat-label">羁绊</span>
+                      <div class="stat-bar">
+                        <div class="stat-fill" data-stat="bond" style="width: 89%"></div>
+                      </div>
+                      <span class="stat-value">89</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="action-buttons">
+                  <button class="cyber-button primary" onclick="switchToPage('companion')">
+                    深度交互
+                  </button>
+                  <button class="cyber-button outline" onclick="openGeneModification()">
+                    基因改造
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 中央 - 主要信息面板 -->
+        <div class="center-panel">
+
+          <!-- 战力曲线 -->
+          <div class="power-curve-panel">
+            <div class="panel-header">
+              <h3>战力增长曲线</h3>
+              <div class="curve-controls">
+                <button class="time-filter active" data-period="24h">24小时</button>
+                <button class="time-filter" data-period="7d">7天</button>
+                <button class="time-filter" data-period="30d">30天</button>
+              </div>
+            </div>
+            <div class="curve-container">
+              <canvas id="power-curve-chart" width="600" height="200"></canvas>
+              <div class="curve-stats">
+                <div class="curve-stat">
+                  <span class="stat-label">当前战力</span>
+                  <span class="stat-value neon-text">1,247</span>
+                </div>
+                <div class="curve-stat">
+                  <span class="stat-label">24h变化</span>
+                  <span class="stat-value positive">+127 (+11.3%)</span>
+                </div>
+                <div class="curve-stat">
+                  <span class="stat-label">预估峰值</span>
+                  <span class="stat-value">3,450</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 任务与成就 -->
+          <div class="mission-panel">
+            <div class="panel-header">
+              <h3>今日任务</h3>
+              <div class="mission-progress">
+                <span>进度: </span>
+                <div class="progress-bar">
+                  <div class="progress-fill" style="width: 60%"></div>
+                </div>
+                <span>3/5</span>
+              </div>
+            </div>
+
+            <div class="mission-list">
+              <div class="mission-item completed">
+                <div class="mission-icon">✅</div>
+                <div class="mission-info">
+                  <span class="mission-title">训练伴侣3次</span>
+                  <span class="mission-reward">+100 R-Credit</span>
+                </div>
+              </div>
+
+              <div class="mission-item completed">
+                <div class="mission-icon">✅</div>
+                <div class="mission-info">
+                  <span class="mission-title">升级能源工厂</span>
+                  <span class="mission-reward">+200 Energy</span>
+                </div>
+              </div>
+
+              <div class="mission-item completed">
+                <div class="mission-icon">✅</div>
+                <div class="mission-info">
+                  <span class="mission-title">进行基因实验</span>
+                  <span class="mission-reward">+50 G-Token</span>
+                </div>
+              </div>
+
+              <div class="mission-item active">
+                <div class="mission-icon">🎯</div>
+                <div class="mission-info">
+                  <span class="mission-title">参与选美投票</span>
+                  <span class="mission-reward">+150 R-Credit</span>
+                </div>
+                <button class="mission-action">去完成</button>
+              </div>
+
+              <div class="mission-item">
+                <div class="mission-icon">⏳</div>
+                <div class="mission-info">
+                  <span class="mission-title">公会战斗胜利</span>
+                  <span class="mission-reward">+500 War Metal</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="daily-bonus">
+              <h4>连续登录奖励</h4>
+              <div class="bonus-days">
+                <div class="bonus-day claimed">Day 1</div>
+                <div class="bonus-day claimed">Day 2</div>
+                <div class="bonus-day current">Day 3</div>
+                <div class="bonus-day">Day 4</div>
+                <div class="bonus-day">Day 5</div>
+                <div class="bonus-day premium">Day 7</div>
+              </div>
+              <button class="cyber-button small primary">领取今日奖励</button>
+            </div>
+          </div>
+
+          <!-- 最近活动 -->
+          <div class="activity-feed">
+            <div class="panel-header">
+              <h3>最近活动</h3>
+              <button class="refresh-btn">🔄</button>
+            </div>
+
+            <div class="activity-list">
+              <div class="activity-item">
+                <div class="activity-avatar">
+                  <img src="pictures/d359008ab2b728bb2b8b5cc9ca9d3a75.jpeg" alt="玩家">
+                </div>
+                <div class="activity-content">
+                  <span class="activity-text">玩家 <strong>CyberKnight</strong> 的伴侣获得了稀有基因变异</span>
+                  <span class="activity-time">2分钟前</span>
+                </div>
+              </div>
+
+              <div class="activity-item">
+                <div class="activity-avatar">
+                  <img src="pictures/a18c7d05f8be78554935f8c737a58d7d.jpeg" alt="玩家">
+                </div>
+                <div class="activity-content">
+                  <span class="activity-text">玩家 <strong>NeonQueen</strong> 在选美大赛中获得第2名</span>
+                  <span class="activity-time">15分钟前</span>
+                </div>
+              </div>
+
+              <div class="activity-item">
+                <div class="activity-avatar system">⚔️</div>
+                <div class="activity-content">
+                  <span class="activity-text">公会 <strong>量子军团</strong> 攻占了工业区域</span>
+                  <span class="activity-time">1小时前</span>
+                </div>
+              </div>
+
+              <div class="activity-item">
+                <div class="activity-avatar system">🏆</div>
+                <div class="activity-content">
+                  <span class="activity-text">新的月度选美大赛即将开始！</span>
+                  <span class="activity-time">2小时前</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右侧 - 宿敌和排行榜 -->
+        <div class="right-panel">
+
+          <!-- 宿敌状态 -->
+          <div class="rival-status">
+            <div class="panel-header">
+              <h3>宿敌状态</h3>
+              <div class="threat-level danger">威胁等级: 高</div>
+            </div>
+
+            <div class="rival-list">
+              <div class="rival-card">
+                <img src="pictures/4d85a5311c1129745ae6a0398e84c6aa.jpeg" alt="黑色议会冷钢" class="rival-avatar">
+                <div class="rival-info">
+                  <h4>黑色议会·冷钢</h4>
+                  <div class="rival-power">战力: 2,400</div>
+                  <div class="rival-mood angry">情绪: 暴怒</div>
+                  <div class="rival-threat">"你竟然敢挑战议会的权威！"</div>
+                </div>
+                <button class="challenge-btn">挑战</button>
+              </div>
+
+              <div class="rival-card">
+                <img src="pictures/83a09f033cc9851bf9e7aabd0c809467.jpeg" alt="军团联盟血刃" class="rival-avatar">
+                <div class="rival-info">
+                  <h4>军团联盟·血刃</h4>
+                  <div class="rival-power">战力: 1,800</div>
+                  <div class="rival-mood worried">情绪: 警惕</div>
+                  <div class="rival-threat">"这家伙的实力增长太快了..."</div>
+                </div>
+                <button class="challenge-btn">挑战</button>
+              </div>
+
+              <div class="rival-card">
+                <img src="pictures/d7d15de03035599714e4654d2f5c41db.jpeg" alt="黑客女王鬼影" class="rival-avatar">
+                <div class="rival-info">
+                  <h4>黑客女王·鬼影</h4>
+                  <div class="rival-power">战力: 1,600</div>
+                  <div class="rival-mood scared">情绪: 恐慌</div>
+                  <div class="rival-threat">"他是怎么突破防火墙的？"</div>
+                </div>
+                <button class="challenge-btn">挑战</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 全服排行榜 -->
+          <div class="leaderboard">
+            <div class="panel-header">
+              <h3>战力排行榜</h3>
+              <div class="rank-tabs">
+                <button class="rank-tab active" data-rank="power">战力</button>
+                <button class="rank-tab" data-rank="beauty">选美</button>
+                <button class="rank-tab" data-rank="guild">公会</button>
+              </div>
+            </div>
+
+            <div class="rank-list">
+              <div class="rank-item rank-1">
+                <span class="rank-number">#1</span>
+                <img src="pictures/dce718676312005f8823805309dee3c5.jpeg" alt="排行榜玩家" class="rank-avatar">
+                <div class="rank-info">
+                  <span class="rank-name">QuantumEmperor</span>
+                  <span class="rank-value">战力: 5,420</span>
+                </div>
+                <span class="rank-badge">👑</span>
+              </div>
+
+              <div class="rank-item rank-2">
+                <span class="rank-number">#2</span>
+                <img src="pictures/f6ea665b4acf3d1a51eb4157e9c89c39.jpeg" alt="排行榜玩家" class="rank-avatar">
+                <div class="rank-info">
+                  <span class="rank-name">CyberGoddess</span>
+                  <span class="rank-value">战力: 4,890</span>
+                </div>
+                <span class="rank-badge">🥈</span>
+              </div>
+
+              <div class="rank-item rank-3">
+                <span class="rank-number">#3</span>
+                <img src="pictures/e0eac4183e83d7b681f29045e028a4b6.jpeg" alt="排行榜玩家" class="rank-avatar">
+                <div class="rank-info">
+                  <span class="rank-name">NeonWarrior</span>
+                  <span class="rank-value">战力: 4,234</span>
+                </div>
+                <span class="rank-badge">🥉</span>
+              </div>
+
+              <div class="rank-item player-rank">
+                <span class="rank-number">#4,729</span>
+                <img src="pictures/849feece56ced956b375df3b1c3ba0eb.jpeg" alt="你的伴侣" class="rank-avatar">
+                <div class="rank-info">
+                  <span class="rank-name">你</span>
+                  <span class="rank-value">战力: 1,247</span>
+                </div>
+                <span class="rank-badge">⭐</span>
+              </div>
+            </div>
+
+            <div class="rank-rewards">
+              <h4>排行奖励</h4>
+              <div class="reward-tiers">
+                <div class="reward-tier">
+                  <span class="tier-rank">前10名</span>
+                  <span class="tier-reward">专属NFT + 5000 G-Token</span>
+                </div>
+                <div class="reward-tier">
+                  <span class="tier-rank">前100名</span>
+                  <span class="tier-reward">稀有皮肤 + 1000 G-Token</span>
+                </div>
+                <div class="reward-tier current">
+                  <span class="tier-rank">前5000名</span>
+                  <span class="tier-reward">限定头像 + 100 G-Token</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 其他页面占位符 -->
+    <section id="page-companion" class="game-page">
+      <div class="page-content">
+        <h2>AI伴侣详细页面</h2>
+        <p>这里将展示详细的伴侣交互功能...</p>
+      </div>
+    </section>
+
+    <section id="page-factory" class="game-page">
+      <div class="page-content">
+        <h2>工厂管理页面</h2>
+        <p>这里将展示工厂管理功能...</p>
+      </div>
+    </section>
+
+    <section id="page-pageant" class="game-page">
+      <div class="page-content">
+        <h2>选美大赛页面</h2>
+        <p>这里将展示选美大赛功能...</p>
+      </div>
+    </section>
+
+    <section id="page-guild" class="game-page">
+      <div class="page-content">
+        <h2>公会系统页面</h2>
+        <p>这里将展示公会功能...</p>
+      </div>
+    </section>
+
+    <section id="page-market" class="game-page">
+      <div class="page-content">
+        <h2>NFT市场页面</h2>
+        <p>这里将展示NFT交易功能...</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- 快速操作悬浮菜单 -->
+  <div class="floating-menu">
+    <button class="float-btn main-btn" id="quick-menu-toggle">
+      <span class="btn-icon">⚡</span>
+    </button>
+
+    <div class="float-menu-items hidden">
+      <button class="float-btn" onclick="quickTraining()" title="快速训练">
+        <span class="btn-icon">🏃‍♀️</span>
+      </button>
+      <button class="float-btn" onclick="quickUpgrade()" title="快速升级">
+        <span class="btn-icon">⬆️</span>
+      </button>
+      <button class="float-btn" onclick="quickGeneModification()" title="基因改造">
+        <span class="btn-icon">🧬</span>
+      </button>
+      <button class="float-btn" onclick="openShop()" title="商店">
+        <span class="btn-icon">🛍️</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 通知系统 -->
+  <div id="notification-container" class="notification-container"></div>
+
+  <!-- 模态框系统 -->
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div id="modal-content" class="modal-content">
+      <!-- 动态内容 -->
+    </div>
+  </div>
+
+  <!-- 音频系统 -->
+  <audio id="bgm-main" loop>
+    <source src="assets/audio/main-theme.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- 脚本文件 -->
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.7.0/dist/ethers.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="js/web3-integration.js"></script>
+  <script src="js/mission-system.js"></script>
+  <script src="js/achievement-display.js"></script>
+  <script src="js/game-core.js"></script>
+  <script src="js/ui-manager.js"></script>
+  <script src="js/audio-manager.js"></script>
+</body>
+</html>

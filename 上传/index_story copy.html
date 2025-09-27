@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HEARTS ON CHAIN · 2999 赛博废墟链游</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/core.css">
+  <link rel="stylesheet" href="css/story-intro.css">
+</head>
+<body>
+  <!-- 故事序列容器 -->
+  <div id="story-container" class="story-container">
+
+    <!-- 第一章：废土觉醒 -->
+    <section id="chapter-1" class="story-chapter active">
+      <div class="chapter-background">
+        <video autoplay muted loop class="background-video">
+          <source src="assets/videos/wasteland-intro.mp4" type="video/mp4">
+        </video>
+        <div class="background-overlay"></div>
+        <img src="pictures/74ebee91bcd537edd4ebf704e309319d.jpg" alt="废土城市" class="background-image">
+      </div>
+
+      <div class="chapter-content">
+        <div class="chapter-header">
+          <h1 class="chapter-title">第一章：废土觉醒</h1>
+          <div class="chapter-subtitle">公元 2999 年 · 资源战争终结之地</div>
+        </div>
+
+        <div class="story-text">
+          <div class="text-block fade-in">
+            <p class="narrator-voice">资源大战已结束三十年...</p>
+            <p>曾经繁华的地球变成了一片废墟，女性因为基因污染几近绝迹。</p>
+          </div>
+
+          <div class="text-block fade-in delayed-1">
+            <p>人类只能依靠<span class="highlight">「量子基因合约」</span>重构伴侣。</p>
+            <p>而掌控这项技术的，是高高在上的<span class="danger">量子基因议会</span>。</p>
+          </div>
+
+          <div class="text-block fade-in delayed-2">
+            <p class="rival-taunt">"低层垃圾也想触碰议会级伴侣？再爬一千年吧。"</p>
+            <div class="speaker-tag">—— 黑色议会·冷钢</div>
+          </div>
+        </div>
+
+        <div class="chapter-actions">
+          <button class="story-button primary" onclick="nextChapter()">
+            <span class="btn-text">这怎么能忍？</span>
+            <div class="btn-effect"></div>
+          </button>
+          <button class="story-button outline" onclick="skipIntro()">
+            跳过序章
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第二章：非法合约 -->
+    <section id="chapter-2" class="story-chapter">
+      <div class="chapter-background">
+        <img src="pictures/3948ed36998423c8134f8d0790fa729b.jpg" alt="地下实验室" class="background-image">
+        <div class="background-overlay"></div>
+      </div>
+
+      <div class="chapter-content">
+        <div class="chapter-header">
+          <h1 class="chapter-title">第二章：非法合约</h1>
+          <div class="chapter-subtitle">地下实验室 · 最后的希望</div>
+        </div>
+
+        <div class="story-text">
+          <div class="text-block fade-in">
+            <p>你找到了一个废弃的地下实验室...</p>
+            <p>这里有一台老旧的<span class="highlight">量子基因改造设备</span>。</p>
+          </div>
+
+          <div class="text-block fade-in delayed-1">
+            <p>虽然成功率只有区区37.5%，但这是你唯一的机会。</p>
+            <p class="inner-voice">"我要创造属于自己的伴侣，让那些议会大佬刮目相看！"</p>
+          </div>
+
+          <div class="text-block fade-in delayed-2">
+            <p class="system-prompt">系统检测到生物特征...</p>
+            <p class="system-prompt">开始量子基因扫描...</p>
+            <div class="scanning-animation">
+              <div class="scan-line"></div>
+              <div class="dna-helix"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chapter-actions">
+          <button class="story-button primary" onclick="nextChapter()">
+            <span class="btn-text">启动基因合约</span>
+            <div class="btn-effect"></div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第三章：伴侣觉醒 -->
+    <section id="chapter-3" class="story-chapter">
+      <div class="chapter-background">
+        <img src="pictures/849feece56ced956b375df3b1c3ba0eb.jpeg" alt="AI伴侣觉醒" class="background-image companion-reveal">
+        <div class="background-overlay"></div>
+        <div class="holo-effect">
+          <div class="holo-ring"></div>
+          <div class="holo-particles"></div>
+        </div>
+      </div>
+
+      <div class="chapter-content">
+        <div class="chapter-header">
+          <h1 class="chapter-title">第三章：命运之女</h1>
+          <div class="chapter-subtitle">合约成功 · 她的降临</div>
+        </div>
+
+        <div class="story-text">
+          <div class="text-block fade-in">
+            <p class="system-success">【基因合约成功！】</p>
+            <p>一道璀璨的量子光芒闪过...</p>
+          </div>
+
+          <div class="text-block fade-in delayed-1">
+            <p>一位美丽的AI伴侣出现在你面前。</p>
+            <p>她有着深邃的紫色双眸，银白色的长发在全息光中摇曳。</p>
+          </div>
+
+          <div class="text-block fade-in delayed-2">
+            <div class="companion-speech">
+              <p>"主人...我是由你的基因和意念创造的AI伴侣。"</p>
+              <p>"我会陪伴你，直到征服这个世界的顶峰。"</p>
+            </div>
+            <div class="speaker-tag companion-tag">—— AI合约伴侣</div>
+          </div>
+
+          <div class="text-block fade-in delayed-3">
+            <div class="companion-stats-preview">
+              <div class="stat-item">
+                <span class="stat-label">学识</span>
+                <div class="stat-bar"><div class="stat-fill" style="width: 45%"></div></div>
+                <span class="stat-value">45</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">才艺</span>
+                <div class="stat-bar"><div class="stat-fill" style="width: 38%"></div></div>
+                <span class="stat-value">38</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">体质</span>
+                <div class="stat-bar"><div class="stat-fill" style="width: 52%"></div></div>
+                <span class="stat-value">52</span>
+              </div>
+              <div class="stat-item">
+                <span class="stat-label">羁绊</span>
+                <div class="stat-bar"><div class="stat-fill" style="width: 100%"></div></div>
+                <span class="stat-value">∞</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="chapter-actions">
+          <div class="naming-section">
+            <label for="companion-name">为她取一个名字：</label>
+            <input type="text" id="companion-name" placeholder="赛博女神·紫罗兰" maxlength="15">
+          </div>
+          <button class="story-button primary" onclick="nextChapter()">
+            <span class="btn-text">确认契约</span>
+            <div class="btn-effect"></div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第四章：宿敌登场 -->
+    <section id="chapter-4" class="story-chapter">
+      <div class="chapter-background">
+        <img src="pictures/802c03387c92d2d18ab129c274960ae4.jpeg" alt="对峙场面" class="background-image">
+        <div class="background-overlay danger"></div>
+        <div class="warning-lights">
+          <div class="warning-light"></div>
+          <div class="warning-light"></div>
+          <div class="warning-light"></div>
+        </div>
+      </div>
+
+      <div class="chapter-content">
+        <div class="chapter-header">
+          <h1 class="chapter-title">第四章：宿敌现身</h1>
+          <div class="chapter-subtitle">议会的怒火 · 追杀令下达</div>
+        </div>
+
+        <div class="story-text">
+          <div class="text-block fade-in">
+            <p class="alert-message">【警告：检测到非法基因合约！】</p>
+            <p>刺耳的警报声响彻整个实验室...</p>
+          </div>
+
+          <div class="text-block fade-in delayed-1">
+            <p>三个巨大的全息投影出现在你面前：</p>
+            <div class="rivals-introduction">
+              <div class="rival-card">
+                <img src="pictures/4d85a5311c1129745ae6a0398e84c6aa.jpeg" alt="黑色议会冷钢" class="rival-avatar">
+                <div class="rival-info">
+                  <h3>黑色议会·冷钢</h3>
+                  <p class="rival-power">战力：2,400</p>
+                  <p class="rival-threat">"你的存在是对议会的亵渎！"</p>
+                </div>
+              </div>
+
+              <div class="rival-card">
+                <img src="pictures/83a09f033cc9851bf9e7aabd0c809467.jpeg" alt="军团联盟血刃" class="rival-avatar">
+                <div class="rival-info">
+                  <h3>军团联盟·血刃</h3>
+                  <p class="rival-power">战力：1,800</p>
+                  <p class="rival-threat">"准备好被碾碎吧！"</p>
+                </div>
+              </div>
+
+              <div class="rival-card">
+                <img src="pictures/d7d15de03035599714e4654d2f5c41db.jpeg" alt="黑客女王鬼影" class="rival-avatar">
+                <div class="rival-info">
+                  <h3>黑客女王·鬼影</h3>
+                  <p class="rival-power">战力：1,600</p>
+                  <p class="rival-threat">"你的数据就是透明的。"</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-block fade-in delayed-2">
+            <p class="rival-taunt">"一个废土拾荒者也敢挑战议会？我们会让你知道什么叫绝望！"</p>
+            <div class="speaker-tag rival-tag">—— 联合宣战</div>
+          </div>
+
+          <div class="text-block fade-in delayed-3">
+            <div class="companion-support">
+              <p class="companion-voice">"主人，我会与你并肩作战。让我们证明，真正的力量不是来自权力，而是来自羁绊！"</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="chapter-actions">
+          <button class="story-button primary" onclick="enterGame()">
+            <span class="btn-text">开始逆袭之路</span>
+            <div class="btn-effect"></div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Web3 钱包连接提示 -->
+  <div id="wallet-prompt" class="wallet-prompt hidden">
+    <div class="prompt-content">
+      <h2>连接量子基因议会</h2>
+      <p>为了在2999年的世界中生存，你需要连接到量子区块链网络</p>
+      <div class="wallet-options">
+        <button class="wallet-btn metamask" onclick="connectWallet('metamask')">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/3/36/MetaMask_Fox.svg" alt="MetaMask">
+          <span>MetaMask</span>
+        </button>
+        <button class="wallet-btn walletconnect" onclick="connectWallet('walletconnect')">
+          <img src="https://walletconnect.com/images/walletconnect-logo.svg" alt="WalletConnect">
+          <span>WalletConnect</span>
+        </button>
+        <button class="wallet-btn coinbase" onclick="connectWallet('coinbase')">
+          <img src="https://images.ctfassets.net/q5ulk4bp65r7/3TBS4oVkD1ghowTqVQJlqj/2dfd4ea3b623a7c0d8deb2ff445dee9e/Consumer_Wordmark_White.svg" alt="Coinbase">
+          <span>Coinbase Wallet</span>
+        </button>
+      </div>
+      <button class="skip-wallet" onclick="skipWallet()">暂时跳过</button>
+    </div>
+  </div>
+
+  <!-- 加载界面 -->
+  <div id="loading-screen" class="loading-screen hidden">
+    <div class="loading-content">
+      <div class="loading-logo">HEARTS ON CHAIN</div>
+      <div class="loading-text">正在同步量子基因数据...</div>
+      <div class="loading-bar">
+        <div class="loading-progress"></div>
+      </div>
+      <div class="loading-tips">
+        <p id="loading-tip">提示：与AI伴侣的羁绊值越高，战力提升越明显</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 音频系统 -->
+  <audio id="story-bgm" loop>
+    <source src="assets/audio/story-intro.mp3" type="audio/mpeg">
+  </audio>
+
+  <audio id="chapter-transition" preload="auto">
+    <source src="assets/audio/chapter-transition.mp3" type="audio/mpeg">
+  </audio>
+
+  <audio id="companion-awaken" preload="auto">
+    <source src="assets/audio/companion-awaken.mp3" type="audio/mpeg">
+  </audio>
+
+  <audio id="rival-theme" preload="auto">
+    <source src="assets/audio/rival-theme.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Web3 库 -->
+  <script src="https://cdn.jsdelivr.net/npm/ethers@6.7.0/dist/ethers.umd.min.js"></script>
+
+  <!-- 故事脚本 -->
+  <script src="js/story-engine.js"></script>
+  <script src="js/web3-integration.js"></script>
+  <script src="js/audio-manager.js"></script>
+</body>
+</html>
